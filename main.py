@@ -80,18 +80,15 @@ def reconstruct_graph_from_deck(d):
     intersections = {}
     for i in range(n):
         for j in range(i+1, n):
+            # NOTE: Only works if subgraphs are not shuffled
+            # TODO: Use is_isomorphic test instead for generality
             intersections[(i,j)] = set(sub_decks[i]) & set(sub_decks[j])
 
     G = [[0]*n for _ in range(n)]
-    seen = set()
 
     def construct_graph(G, i=0, j=1):
         if i == n-1:
-            G_tuple = tuple(tuple(row) for row in G)
-            if G_tuple in seen:
-                return []
-            seen.add(G_tuple)
-            return [G_tuple]
+            return [tuple(tuple(row) for row in G)]
 
         intersect = intersections[(i,j)]
         if not intersect:
